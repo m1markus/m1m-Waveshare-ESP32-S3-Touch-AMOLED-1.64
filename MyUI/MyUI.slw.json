@@ -1,0 +1,572 @@
+{
+  "version": 1,
+  "name": "MyUI",
+  "created": "2026-11-12 15:27",
+  "target": "arduino",
+  "lvglVersion": "9",
+  "theme": {
+    "mode": "light",
+    "primary": "#2196F3",
+    "secondary": "#EF6C00",
+    "fontDefault": 14
+  },
+  "hardware": {
+    "board": "waveshare-s3-touch-amoled-164-v2",
+    "mcu": "esp32s3",
+    "gfxLib": "arduino_gfx",
+    "psram": true,
+    "flashMB": 16,
+    "psramMB": 8,
+    "partitions": "big_app",
+    "usbCdc": true,
+    "display": {
+      "driver": "co5300",
+      "interface": "qspi",
+      "rgbOrder": "rgb",
+      "width": 280,
+      "height": 456,
+      "rotation": 0,
+      "colorDepth": 16,
+      "invert": false,
+      "cornerRadius": 0,
+      "colOffset": 20,
+      "rowOffset": 0,
+      "pins": {
+        "sck": 10,
+        "d0": 11,
+        "d1": 12,
+        "d2": 13,
+        "d3": 14,
+        "cs": 46,
+        "rst": 21,
+        "te": 45
+      },
+      "opts": {
+        "freqMhz": 40,
+        "spiHost": "SPI2_HOST"
+      },
+      "orderCorrected": true,
+      "invertCorrected": true,
+      "timingCorrected": true,
+      "controllerCorrected": true
+    },
+    "touch": {
+      "driver": "ft3168",
+      "pins": {
+        "sda": 47,
+        "scl": 48,
+        "int": 18,
+        "rst": -1
+      },
+      "opts": {
+        "i2cAddr": "0x38",
+        "freqKhz": 400,
+        "sharedI2C": true
+      },
+      "swapXY": false,
+      "invertX": false,
+      "invertY": false,
+      "swapCorrected": true,
+      "directionCorrected": true
+    },
+    "inputs": [],
+    "extraSetup": [],
+    "buses": [
+      {
+        "id": "bus_waveshare_s3_touch_amoled_164_v2_i2c",
+        "board": "waveshare-s3-touch-amoled-164-v2",
+        "kind": "i2c",
+        "name": "I2C (GPIO 47 / 48)",
+        "pins": {
+          "sda": 47,
+          "scl": 48
+        },
+        "opts": {
+          "freqKhz": 400,
+          "pullups": false
+        }
+      },
+      {
+        "id": "bus_waveshare_s3_touch_amoled_164_v2_spi",
+        "board": "waveshare-s3-touch-amoled-164-v2",
+        "kind": "spi",
+        "name": "SPI (TF card)",
+        "pins": {
+          "sck": 41,
+          "mosi": 39,
+          "miso": 40
+        },
+        "opts": {
+          "freqMhz": 20,
+          "mode": "0"
+        }
+      }
+    ],
+    "peripherals": [
+      {
+        "id": "per_waveshare_s3_touch_amoled_164_v2_qmi8658",
+        "board": "waveshare-s3-touch-amoled-164-v2",
+        "type": "qmi8658",
+        "name": "IMU",
+        "busId": "bus_waveshare_s3_touch_amoled_164_v2_i2c",
+        "addr": "0x6B",
+        "pollMs": 1000,
+        "enabled": false,
+        "config": {
+          "pedometer": false,
+          "stepBy": "chip",
+          "stepSwing": "204",
+          "stepPeak": "102",
+          "stepFastest": "22",
+          "stepSlowest": "224",
+          "stepEntry": 10,
+          "stepEvery": 1
+        }
+      },
+      {
+        "id": "per_waveshare_s3_touch_amoled_164_v2_sd",
+        "board": "waveshare-s3-touch-amoled-164-v2",
+        "type": "sdcard",
+        "name": "SDCard",
+        "busId": "bus_waveshare_s3_touch_amoled_164_v2_spi",
+        "addr": "",
+        "pins": {
+          "cs": 38
+        },
+        "pollMs": 5000,
+        "enabled": false,
+        "config": {
+          "freqMhz": 20
+        }
+      }
+    ],
+    "ioExtenders": [],
+    "analogInputs": [
+      {
+        "id": "ain_waveshare_s3_touch_amoled_164_v2_batt",
+        "board": "waveshare-s3-touch-amoled-164-v2",
+        "name": "Battery",
+        "pin": 4,
+        "atten": "ADC_11db",
+        "bits": 12,
+        "samples": 8,
+        "pollMs": 2000,
+        "rawMin": 0,
+        "rawMax": 4095,
+        "scaleMin": 0,
+        "scaleMax": 9.9,
+        "formula": "",
+        "unit": "V",
+        "decimals": 2,
+        "smoothing": 0.2
+      }
+    ],
+    "digitalIO": [
+      {
+        "id": "dio_waveshare_s3_touch_amoled_164_v2_boot",
+        "source": "gpio",
+        "pin": 0,
+        "extenderId": "",
+        "extPin": 0,
+        "board": "waveshare-s3-touch-amoled-164-v2",
+        "dir": "in",
+        "name": "BOOTButton",
+        "pullup": true,
+        "activeLow": true,
+        "debounceMs": 25,
+        "initial": false
+      }
+    ],
+    "kitSeen": [
+      "bus_waveshare_s3_touch_amoled_164_v2_i2c",
+      "bus_waveshare_s3_touch_amoled_164_v2_spi",
+      "per_waveshare_s3_touch_amoled_164_v2_qmi8658",
+      "per_waveshare_s3_touch_amoled_164_v2_sd",
+      "ain_waveshare_s3_touch_amoled_164_v2_batt",
+      "dio_waveshare_s3_touch_amoled_164_v2_boot"
+    ]
+  },
+  "screens": [
+    {
+      "id": "scr_6cyp14s",
+      "name": "Bitcoin_Screen_1",
+      "type": "screen",
+      "width": 280,
+      "height": 456,
+      "params": {
+        "temporary": false,
+        "noExport": false
+      },
+      "styles": {
+        "main:default": {
+          "bgColor": "#000000",
+          "bgOpa": 255
+        }
+      },
+      "flags": {},
+      "events": [
+        {
+          "id": "ev_ofbk27hu",
+          "trigger": "SWIPE_LEFT",
+          "action": "change_screen",
+          "params": {
+            "screen": "scr_laio25d6",
+            "fadeMode": "LV_SCR_LOAD_ANIM_NONE",
+            "speed": 1,
+            "delay": 0,
+            "autoDelete": false
+          }
+        }
+      ],
+      "children": [
+        {
+          "id": "w_rvz721gc",
+          "type": "container",
+          "name": "Container1",
+          "x": 16,
+          "y": 7,
+          "w": 248,
+          "h": 145,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgOpa": 255,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0,
+              "bgColor": "#00364A"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": [
+            {
+              "id": "w_3zeqr1e",
+              "type": "image",
+              "name": "Image1",
+              "x": 68,
+              "y": 16,
+              "w": 112,
+              "h": 112,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "srcFrom": "picture",
+                "src": "as_1620gga",
+                "srcFormula": "",
+                "pivotX": 0,
+                "pivotY": 0,
+                "rotation": 0,
+                "scale": 256,
+                "antialias": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "scaleX": 256,
+                "scaleY": 256,
+                "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+              },
+              "styles": {},
+              "flags": {},
+              "layout": {},
+              "events": [],
+              "bindings": []
+            }
+          ]
+        },
+        {
+          "id": "w_16m423x9",
+          "type": "container",
+          "name": "Container2",
+          "x": 16,
+          "y": 165,
+          "w": 248,
+          "h": 94,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgOpa": 255,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0,
+              "bgColor": "#00364A"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": [
+            {
+              "id": "w_t4nb9jn",
+              "type": "label",
+              "name": "Label1",
+              "x": 8,
+              "y": 10,
+              "w": 232,
+              "h": 40,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "USD 1.00",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textColor": "#E3E3E3",
+                  "textFont": "montserrat-bold:32",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [],
+              "bindings": []
+            },
+            {
+              "id": "w_tpvha9i",
+              "type": "label",
+              "name": "Label2",
+              "x": 8,
+              "y": 59,
+              "w": 232,
+              "h": 24,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "Label",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textColor": "#E3E3E3",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER",
+                  "textFont": 18
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [],
+              "bindings": []
+            }
+          ]
+        },
+        {
+          "id": "w_94oq243j",
+          "type": "container",
+          "name": "Container3",
+          "x": 16,
+          "y": 272,
+          "w": 248,
+          "h": 176,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgOpa": 255,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0,
+              "bgColor": "#00364A"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": [
+            {
+              "id": "w_5czpfug",
+              "type": "canvas",
+              "name": "CanvasCandleDayChart",
+              "x": 8,
+              "y": 8,
+              "w": 232,
+              "h": 160,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "format": "rgb565",
+                "fill": "#00364A",
+                "fillOpa": 255
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 255,
+                  "bgColor": "#000000"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [],
+              "bindings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scr_laio25d6",
+      "name": "Screen2",
+      "type": "screen",
+      "width": 280,
+      "height": 456,
+      "params": {
+        "temporary": false,
+        "noExport": false
+      },
+      "styles": {
+        "main:default": {
+          "bgColor": "#FF9300"
+        }
+      },
+      "flags": {},
+      "events": [
+        {
+          "id": "ev_roxk284b",
+          "trigger": "SWIPE_RIGHT",
+          "action": "change_screen",
+          "params": {
+            "screen": "scr_6cyp14s",
+            "fadeMode": "LV_SCR_LOAD_ANIM_NONE",
+            "speed": 100,
+            "delay": 0,
+            "autoDelete": false
+          }
+        },
+        {
+          "id": "ev_ehcg295u",
+          "trigger": "SWIPE_LEFT",
+          "action": "change_screen",
+          "params": {
+            "screen": "scr_6cyp14s",
+            "fadeMode": "LV_SCR_LOAD_ANIM_NONE",
+            "speed": 100,
+            "delay": 0,
+            "autoDelete": false
+          }
+        }
+      ],
+      "children": [
+        {
+          "id": "w_moph26vu",
+          "type": "image",
+          "name": "Image1",
+          "x": 84,
+          "y": 160,
+          "w": 112,
+          "h": 120,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "srcFrom": "picture",
+            "src": "as_1620gga",
+            "srcFormula": "",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "as_1620gga",
+      "name": "bitcoin-logo.svg",
+      "varName": "ui_img_bitcoin_logo",
+      "dataUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IS0tIFVwbG9hZGVkIHRvOiBTVkcgUmVwbywgd3d3LnN2Z3JlcG8uY29tLCBHZW5lcmF0b3I6IFNWRyBSZXBvIE1peGVyIFRvb2xzIC0tPgo8c3ZnIHdpZHRoPSI4MDBweCIgaGVpZ2h0PSI4MDBweCIgdmlld0JveD0iMC4wMDQgMCA2NCA2NCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNjMuMDQgMzkuNzQxYy00LjI3NCAxNy4xNDMtMjEuNjM4IDI3LjU3NS0zOC43ODMgMjMuMzAxQzcuMTIgNTguNzY4LTMuMzEzIDQxLjQwNC45NjIgMjQuMjYyIDUuMjM0IDcuMTE3IDIyLjU5Ny0zLjMxNyAzOS43MzcuOTU3YzE3LjE0NCA0LjI3NCAyNy41NzYgMjEuNjQgMjMuMzAyIDM4Ljc4NHoiIGZpbGw9IiNmNzkzMWEiLz48cGF0aCBkPSJNNDYuMTEgMjcuNDQxYy42MzYtNC4yNTgtMi42MDYtNi41NDctNy4wMzktOC4wNzRsMS40MzgtNS43NjgtMy41MTItLjg3NS0xLjQgNS42MTZjLS45MjItLjIzLTEuODctLjQ0Ny0yLjgxMi0uNjYybDEuNDEtNS42NTMtMy41MDktLjg3NS0xLjQzOSA1Ljc2NmMtLjc2NC0uMTc0LTEuNTE0LS4zNDYtMi4yNDItLjUyN2wuMDA0LS4wMTgtNC44NDItMS4yMDktLjkzNCAzLjc1czIuNjA1LjU5NyAyLjU1LjYzNGMxLjQyMi4zNTUgMS42OCAxLjI5NiAxLjYzNiAyLjA0MmwtMS42MzggNi41NzFjLjA5OC4wMjUuMjI1LjA2MS4zNjUuMTE3bC0uMzctLjA5Mi0yLjI5NyA5LjIwNWMtLjE3NC40MzItLjYxNSAxLjA4LTEuNjA5LjgzNC4wMzUuMDUxLTIuNTUyLS42MzctMi41NTItLjYzN2wtMS43NDMgNC4wMiA0LjU3IDEuMTM5Yy44NS4yMTMgMS42ODMuNDM2IDIuNTAyLjY0NmwtMS40NTMgNS44MzUgMy41MDcuODc1IDEuNDQtNS43NzJjLjk1Ny4yNiAxLjg4Ny41IDIuNzk3LjcyNkwyNy41MDQgNTAuOGwzLjUxMS44NzUgMS40NTMtNS44MjNjNS45ODcgMS4xMzMgMTAuNDkuNjc2IDEyLjM4My00LjczOCAxLjUyNy00LjM2LS4wNzUtNi44NzUtMy4yMjUtOC41MTYgMi4yOTQtLjUzMSA0LjAyMi0yLjA0IDQuNDgzLTUuMTU3ek0zOC4wODcgMzguNjljLTEuMDg2IDQuMzYtOC40MjYgMi4wMDQtMTAuODA3IDEuNDEybDEuOTI4LTcuNzI5YzIuMzguNTk0IDEwLjAxMSAxLjc3IDguODggNi4zMTd6bTEuMDg1LTExLjMxMmMtLjk5IDMuOTY2LTcuMSAxLjk1MS05LjA4MyAxLjQ1N2wxLjc0OC03LjAxYzEuOTgzLjQ5NCA4LjM2NyAxLjQxNiA3LjMzNSA1LjU1M3oiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=",
+      "width": 112,
+      "height": 112,
+      "storage": "fs",
+      "format": "RGB565A8",
+      "path": "bitcoin_logo.bin",
+      "orig": {
+        "w": 800,
+        "h": 800
+      }
+    }
+  ],
+  "fonts": [],
+  "fs": {
+    "type": "spiffs",
+    "letter": "S",
+    "autoFormat": true
+  },
+  "variables": [],
+  "automations": [],
+  "config": [],
+  "userCode": {
+    "hooks": true
+  },
+  "exportOpts": {
+    "uiPrefix": "ui",
+    "includeSketch": true,
+    "includeConfig": true,
+    "includePlatformIO": true,
+    "includeLvConf": true,
+    "bufferLines": 40,
+    "doubleBuffer": true,
+    "useDMA": true,
+    "psramBuffer": false,
+    "esphome": {
+      "homeAssistant": false,
+      "bufferSize": "25%"
+    }
+  },
+  "cardLogs": [],
+  "webSources": [],
+  "spectrumListen": true
+}
