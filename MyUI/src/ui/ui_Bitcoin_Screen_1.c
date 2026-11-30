@@ -18,14 +18,14 @@ void ui_Bitcoin_Screen_1_screen_init(void)
 {
     ui_Bitcoin_Screen_1 = lv_obj_create(NULL);
     lv_obj_remove_flag(ui_Bitcoin_Screen_1, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_set_style_bg_color(ui_Bitcoin_Screen_1, lv_color_hex(0x00364A), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_Bitcoin_Screen_1, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_opa(ui_Bitcoin_Screen_1, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_Container1 = lv_obj_create(ui_Bitcoin_Screen_1);
     lv_obj_set_width(ui_Container1, 248);
-    lv_obj_set_height(ui_Container1, 144);
+    lv_obj_set_height(ui_Container1, 145);
     lv_obj_set_x(ui_Container1, 16);
-    lv_obj_set_y(ui_Container1, 16);
+    lv_obj_set_y(ui_Container1, 7);
     lv_obj_remove_flag(ui_Container1, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_set_style_bg_opa(ui_Container1, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_width(ui_Container1, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -33,7 +33,7 @@ void ui_Bitcoin_Screen_1_screen_init(void)
     lv_obj_set_style_pad_bottom(ui_Container1, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_pad_left(ui_Container1, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_pad_right(ui_Container1, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_color(ui_Container1, lv_color_hex(0x004D65), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_Container1, lv_color_hex(0x00364A), LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_Image1 = lv_image_create(ui_Container1);
     lv_obj_set_width(ui_Image1, 112);
@@ -51,9 +51,9 @@ void ui_Bitcoin_Screen_1_screen_init(void)
 
     ui_Container2 = lv_obj_create(ui_Bitcoin_Screen_1);
     lv_obj_set_width(ui_Container2, 248);
-    lv_obj_set_height(ui_Container2, 80);
+    lv_obj_set_height(ui_Container2, 94);
     lv_obj_set_x(ui_Container2, 16);
-    lv_obj_set_y(ui_Container2, 176);
+    lv_obj_set_y(ui_Container2, 165);
     lv_obj_remove_flag(ui_Container2, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_set_style_bg_opa(ui_Container2, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_width(ui_Container2, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -61,13 +61,13 @@ void ui_Bitcoin_Screen_1_screen_init(void)
     lv_obj_set_style_pad_bottom(ui_Container2, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_pad_left(ui_Container2, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_pad_right(ui_Container2, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_color(ui_Container2, lv_color_hex(0x004D65), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_Container2, lv_color_hex(0x00364A), LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_Label1 = lv_label_create(ui_Container2);
     lv_obj_set_width(ui_Label1, 232);
     lv_obj_set_height(ui_Label1, 40);
     lv_obj_set_x(ui_Label1, 8);
-    lv_obj_set_y(ui_Label1, 8);
+    lv_obj_set_y(ui_Label1, 10);
     lv_label_set_long_mode(ui_Label1, LV_LABEL_LONG_WRAP);
     lv_label_set_text(ui_Label1, "USD 1.00");
     lv_obj_set_style_text_color(ui_Label1, lv_color_hex(0xE3E3E3), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -78,7 +78,7 @@ void ui_Bitcoin_Screen_1_screen_init(void)
     lv_obj_set_width(ui_Label2, 232);
     lv_obj_set_height(ui_Label2, 24);
     lv_obj_set_x(ui_Label2, 8);
-    lv_obj_set_y(ui_Label2, 48);
+    lv_obj_set_y(ui_Label2, 59);
     lv_label_set_long_mode(ui_Label2, LV_LABEL_LONG_WRAP);
     lv_label_set_text(ui_Label2, "Label");
     lv_obj_set_style_text_color(ui_Label2, lv_color_hex(0xE3E3E3), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -87,7 +87,7 @@ void ui_Bitcoin_Screen_1_screen_init(void)
 
     ui_Container3 = lv_obj_create(ui_Bitcoin_Screen_1);
     lv_obj_set_width(ui_Container3, 248);
-    lv_obj_set_height(ui_Container3, 168);
+    lv_obj_set_height(ui_Container3, 176);
     lv_obj_set_x(ui_Container3, 16);
     lv_obj_set_y(ui_Container3, 272);
     lv_obj_remove_flag(ui_Container3, LV_OBJ_FLAG_SCROLLABLE);
@@ -97,14 +97,14 @@ void ui_Bitcoin_Screen_1_screen_init(void)
     lv_obj_set_style_pad_bottom(ui_Container3, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_pad_left(ui_Container3, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_pad_right(ui_Container3, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_color(ui_Container3, lv_color_hex(0x004D65), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_Container3, lv_color_hex(0x00364A), LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_CanvasCandleDayChart = lv_canvas_create(ui_Container3);
-    lv_obj_set_width(ui_CanvasCandleDayChart, 216);
-    lv_obj_set_height(ui_CanvasCandleDayChart, 136);
-    lv_obj_set_x(ui_CanvasCandleDayChart, 16);
-    lv_obj_set_y(ui_CanvasCandleDayChart, 16);
-    ui_canvas_attach(ui_CanvasCandleDayChart, 216, 136, LV_COLOR_FORMAT_RGB565, lv_color_hex(0x004D65), 255);
+    lv_obj_set_width(ui_CanvasCandleDayChart, 232);
+    lv_obj_set_height(ui_CanvasCandleDayChart, 160);
+    lv_obj_set_x(ui_CanvasCandleDayChart, 8);
+    lv_obj_set_y(ui_CanvasCandleDayChart, 8);
+    ui_canvas_attach(ui_CanvasCandleDayChart, 232, 160, LV_COLOR_FORMAT_RGB565, lv_color_hex(0x00364A), 255);
     lv_obj_set_style_bg_opa(ui_CanvasCandleDayChart, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_CanvasCandleDayChart, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
 

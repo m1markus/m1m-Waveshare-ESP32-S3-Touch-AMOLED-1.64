@@ -10,7 +10,6 @@
  * Built with these library versions - install exactly these (LIBRARIES.md):
  *   lvgl 9.4.0
  *   GFX Library for Arduino 1.6.9
- *   SensorLib 0.5.1
  * ESP32 board package (esp32 by Espressif Systems): 3.1.0 or newer
  * A wrong lvgl or board package stops the build in lv_conf.h (or below, if lv_conf.h is replaced), saying what to install.
  */
@@ -146,7 +145,6 @@ void setup()
     // Only this program speaks on the serial port: ESP-IDF's own messages are off.
     esp_log_level_set("*", ESP_LOG_NONE);
     Serial.begin(115200);
-    Serial.setTxTimeoutMs(0);
     #if ARDUINO_USB_CDC_ON_BOOT && ESP_ARDUINO_VERSION_MAJOR >= 3
     // Serial is the chip's own USB. With a PC attached and nothing reading
     // the port, every print would wait for it - and so would the UI. A
@@ -180,8 +178,12 @@ void setup()
     lv_tick_set_cb(lw_tick_ms);
 
     size_t draw_buf_size = DRAW_BUF_SIZE;
-    draw_buf_1 = (uint8_t *)malloc(draw_buf_size);
-    draw_buf_2 = (uint8_t *)malloc(draw_buf_size);
+    // In the chip's own RAM, where the panel's DMA reaches it: malloc() would put it in
+    // PSRAM (the core sends anything over 4 KB there), and LVGL would draw in slow RAM.
+    draw_buf_1 = (uint8_t *)heap_caps_malloc(draw_buf_size, MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA);
+    if (!draw_buf_1) draw_buf_1 = (uint8_t *)malloc(draw_buf_size);   // no room there: PSRAM
+    draw_buf_2 = (uint8_t *)heap_caps_malloc(draw_buf_size, MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA);
+    if (!draw_buf_2) draw_buf_2 = (uint8_t *)malloc(draw_buf_size);
     if (!draw_buf_1 || !draw_buf_2) {
         free(draw_buf_1);
         free(draw_buf_2);

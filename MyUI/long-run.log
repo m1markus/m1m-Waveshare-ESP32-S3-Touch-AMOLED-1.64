@@ -1,0 +1,17 @@
+21.11.2026 18:30:34
+[loopTask] up=230s int_free=222936 int_maxblock=135156 stackHW=3636 rssi=-85 lastOk=2s
+lvgl free=123408 biggest=123396 frag=1%
+
+21.11.2026 19:01:31
+[loopTask] up=2090s int_free=222736 int_maxblock=135156 stackHW=3636 rssi=-72 lastOk=6s
+lvgl free=123408 biggest=123396 frag=1%
+
+22.11.2026 16:34:57
+[loopTask] up=79694s int_free=222716 int_maxblock=135156 stackHW=3636 rssi=-77 lastOk=1s
+lvgl free=123340 biggest=123104 frag=1%
+[loopTask] up=79704s int_free=222972 int_maxblock=135156 stackHW=3636 rssi=-77 lastOk=11s
+lvgl free=123340 biggest=123104 frag=1%
+
+22.11.2026 16:35:13
+[loopTask] up=79714s int_free=222716 int_maxblock=135156 stackHW=3636 rssi=-78 lastOk=5s
+lvgl free=123340 biggest=123104 frag=1%

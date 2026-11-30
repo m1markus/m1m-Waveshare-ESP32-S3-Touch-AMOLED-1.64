@@ -4,25 +4,6 @@
 #include "lcd_pins.h"
 #include "lw_math.h"
 
-// ---- extra bus instances ----
-SPIClass SPI1(HSPI);
-
-// ---- device instances ----
-SensorQMI8658 per_IMU;
-
-static bool per_IMU_present = false;
-static uint32_t per_IMU_next = 0;
-static float per_IMU_accelX_cache = 0.0f;
-static float per_IMU_accelY_cache = 0.0f;
-static float per_IMU_accelZ_cache = 0.0f;
-static float per_IMU_gyroX_cache = 0.0f;
-static float per_IMU_gyroY_cache = 0.0f;
-static float per_IMU_gyroZ_cache = 0.0f;
-static float per_IMU_temperature_cache = 0.0f;
-static bool per_SDCard_present = false;
-static uint32_t per_SDCard_next = 0;
-static float per_SDCard_cardSize_cache = 0.0f;
-static float per_SDCard_usedBytes_cache = 0.0f;
 static int32_t ain_Battery_rawv = 0;
 static float ain_Battery_smooth = -1.0f;
 static float ain_Battery_scaled = 0.0f;
@@ -34,17 +15,6 @@ static uint32_t din_BOOTButton_since = 0;
 float ain_Battery_value(void) { return ain_Battery_scaled; }
 int32_t ain_Battery_raw(void) { return ain_Battery_rawv; }
 bool din_BOOTButton_active(void) { return din_BOOTButton_state; }
-bool per_IMU_ok(void) { return per_IMU_present; }
-float per_IMU_accelX(void) { return per_IMU_accelX_cache; }
-float per_IMU_accelY(void) { return per_IMU_accelY_cache; }
-float per_IMU_accelZ(void) { return per_IMU_accelZ_cache; }
-float per_IMU_gyroX(void) { return per_IMU_gyroX_cache; }
-float per_IMU_gyroY(void) { return per_IMU_gyroY_cache; }
-float per_IMU_gyroZ(void) { return per_IMU_gyroZ_cache; }
-float per_IMU_temperature(void) { return per_IMU_temperature_cache; }
-bool per_SDCard_ok(void) { return per_SDCard_present; }
-float per_SDCard_cardSize(void) { return per_SDCard_cardSize_cache; }
-float per_SDCard_usedBytes(void) { return per_SDCard_usedBytes_cache; }
 
 void hw_init_early(void)
 {
@@ -71,9 +41,6 @@ void hw_init(void)
     analogReadResolution(12);
 
     pinMode(0, INPUT_PULLUP);
-
-    // IMU is disabled in the designer
-    // SDCard is disabled in the designer
 
     hw_refresh_now();
 }
@@ -105,28 +72,7 @@ static void hw_read_digital(uint32_t now, bool force)
 
 static void hw_read_peripherals(uint32_t now, bool force)
 {
-    if (per_IMU_present && (force || (int32_t)(now - per_IMU_next) >= 0)) {
-        per_IMU_next = now + 1000;
-        float per_IMU_ax = per_IMU_accelX_cache, per_IMU_ay = per_IMU_accelY_cache, per_IMU_az = per_IMU_accelZ_cache;
-        float per_IMU_gx = per_IMU_gyroX_cache, per_IMU_gy = per_IMU_gyroY_cache, per_IMU_gz = per_IMU_gyroZ_cache;
-        int16_t per_IMU_r[3];
-        if (per_IMU.readAccelRaw(per_IMU_r[0], per_IMU_r[1], per_IMU_r[2])) { float k = per_IMU.getAccelScale(); per_IMU_ax = per_IMU_r[0] * k; per_IMU_ay = per_IMU_r[1] * k; per_IMU_az = per_IMU_r[2] * k; }
-        if (per_IMU.readGyroRaw(per_IMU_r[0], per_IMU_r[1], per_IMU_r[2])) { float k = per_IMU.getGyroScale(); per_IMU_gx = per_IMU_r[0] * k; per_IMU_gy = per_IMU_r[1] * k; per_IMU_gz = per_IMU_r[2] * k; }
-        float per_IMU_tc = per_IMU.getTemperature();
-        if (per_IMU_tc != per_IMU_tc) per_IMU_tc = per_IMU_temperature_cache;
-        per_IMU_accelX_cache = (float)(per_IMU_ax);
-        per_IMU_accelY_cache = (float)(per_IMU_ay);
-        per_IMU_accelZ_cache = (float)(per_IMU_az);
-        per_IMU_gyroX_cache = (float)(per_IMU_gx);
-        per_IMU_gyroY_cache = (float)(per_IMU_gy);
-        per_IMU_gyroZ_cache = (float)(per_IMU_gz);
-        per_IMU_temperature_cache = (float)(per_IMU_tc);
-    }
-    if (per_SDCard_present && (force || (int32_t)(now - per_SDCard_next) >= 0)) {
-        per_SDCard_next = now + 5000;
-        per_SDCard_cardSize_cache = (float)((int32_t)(SD.cardSize() / (1024 * 1024)));
-        per_SDCard_usedBytes_cache = (float)((int32_t)(SD.usedBytes() / (1024 * 1024)));
-    }
+    (void)now; (void)force;
 }
 
 void hw_poll(uint32_t now)

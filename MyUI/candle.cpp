@@ -12,7 +12,7 @@
  * CONFIGURATION
  * ================================================= */
 
-#define CANVAS_BG_COLOR          0x004D65
+#define CANVAS_BG_COLOR          0x00364A
 
 #define CANDLE_COLOR_UP          0x26A69A
 #define CANDLE_COLOR_DOWN        0xEF5350

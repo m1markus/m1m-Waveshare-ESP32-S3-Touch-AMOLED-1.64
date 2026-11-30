@@ -1,7 +1,7 @@
 # Libraries for MyUI
 
 Everything the generated sketch needs, with the exact names to search for.
-Generated 2026-11-18 16:14.
+Generated 2026-11-30 13:51.
 
 ## Install these
 
@@ -9,21 +9,17 @@ Generated 2026-11-18 16:14.
 |---|---|---|---|---|
 | [lvgl](https://github.com/lvgl/lvgl) | LVGL Kft. | `lvgl` | **9.4.0** | The GUI library the whole UI is built on |
 | [GFX Library for Arduino](https://github.com/moononournation/Arduino_GFX) | Moon On Our Nation | `GFX Library for Arduino` | **1.6.9** | Drives the CO5300 panel |
-| [SensorLib](https://github.com/lewisxhe/SensorLib) | Lewis He | `SensorLib` | **0.5.1** | "IMU" (QMI8658 (IMU)) |
 
 Where a version is given, install that one: the export was built against it, and a
 newer release is not known to compile.
 
 > **lvgl** - Configured by the generated lv_conf.h, which the ESP32 core reads from the sketch folder - nothing to copy.
 
-> **SensorLib** - One library covers both the QMI8658 IMU and the PCF85063 RTC.
-
 ## Already on your machine
 
 Bundled with the board core - nothing to install.
 
 - **Wire** - FT3168 / FT6146 is read directly by the generated sketch - no driver library needed
-- **SD** - "SDCard" - bundled with the core
 - **SPIFFS** - Holds the image assets - bundled with the core. Upload data/ separately (see data/README.md)
 - **SPI** - SPI bus - bundled with the core
 
@@ -39,7 +35,6 @@ table above and click Install. Where the table gives a version, pick it from the
 ```bash
 arduino-cli lib install "lvgl@9.4.0"
 arduino-cli lib install "GFX Library for Arduino@1.6.9"
-arduino-cli lib install "SensorLib@0.5.1"
 
 arduino-cli compile --fqbn esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionScheme=custom,CDCOnBoot=cdc .
 ```
@@ -52,7 +47,6 @@ Already written into `platformio.ini`, so `pio run` fetches them for you:
 lib_deps =
     lvgl/lvgl@9.4.0
     moononournation/GFX Library for Arduino@1.6.9
-    lewisxhe/SensorLib@0.5.1
 ```
 
 ## Versions this project was generated against
