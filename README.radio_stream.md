@@ -37,4 +37,8 @@ ESP32-P4-WIFI6 3.5inch Smart Vision Development Board, 320 × 480
 
 
 https://www.berrybase.ch/
+https://www.bastelgarage.ch/
+
+
+https://docs.zephyrproject.org/latest/
 
