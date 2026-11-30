@@ -24,6 +24,35 @@ static WiFiClientSecure secureClient;      // einmal anlegen, nicht pro Abfrage
 volatile uint32_t lastOkMs = 0;
 
 
+void listAllWiFi() {
+  Serial.begin(115200);
+  delay(1000);
+
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  delay(100);
+
+  Serial.println("Scanning Wi-Fi networks...");
+  int n = WiFi.scanNetworks();
+
+  if (n <= 0) {
+    Serial.println("No networks found.");
+  } else {
+    Serial.printf("Found %d networks:\n", n);
+    for (int i = 0; i < n; ++i) {
+      Serial.printf("%d: %s (RSSI: %d dBm, Ch: %d, Enc: %d)\n",
+                    i + 1,
+                    WiFi.SSID(i).c_str(),
+                    WiFi.RSSI(i),
+                    WiFi.channel(i),
+                    WiFi.encryptionType(i));
+    }
+  }
+
+  WiFi.scanDelete();
+}
+
+
 void connectWiFi() {
 
   if (WiFi.status() == WL_CONNECTED) {
@@ -191,6 +220,9 @@ void vTaskBinance(void * notUsed) {
 
 void user_pre_ui_setup(void) {
     Serial.println("myApp pre_ui_setup");
+
+    //listAllWiFi();
+
     connectWiFi();
     initNTP();
 }
