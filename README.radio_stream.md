@@ -23,6 +23,9 @@ WS2812B LED Strip (black)
 WS2812B - 144LED/m LED NeoPixel Strip
 MeanWell Power Supply Switch Mode 5V 110W
 
+Waveshare 2.1" round touch panel
+https://www.waveshare.com/esp32-s3-touch-lcd-2.1.htm?srsltid=AY6E962Ta-3Aj9dNhY0b1TtzON-sZ79uH6H_3kthHOcRlacL1CYpgAfC
+
 WaveShare 4 IPS Touchscreen: 720x720
 
 
